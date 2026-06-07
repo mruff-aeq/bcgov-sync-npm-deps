@@ -5,6 +5,20 @@ This script bypasses standard `npm install` behavior to surgically inject new ve
 
 ---
 
+### Quick Start
+<pre>
+# Step 1: Clone the repository
+git clone https://github.com/mruff-aeq/bcgov-sync-npm-deps.git
+cd bcgov-sync-npm-deps
+
+# Step 2: Make the script executable
+chmod +x sync-npm-deps.py
+
+# Step 3: Run the script
+./sync-npm-deps.py [/path/to/target/repo]
+</pre>
+
+
 ### Features
 
 * **Targeted Updates:** Only touches the packages you explicitly define.
