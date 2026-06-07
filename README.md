@@ -15,7 +15,7 @@ cd bcgov-sync-npm-deps
 chmod +x sync-npm-deps.py
 
 # Step 3: Run the script
-./sync-npm-deps.py [/path/to/target/repo]
+python3 sync-npm-deps.py [/path/to/target/repo]
 </pre>
 
 
