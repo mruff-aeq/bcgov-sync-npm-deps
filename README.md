@@ -39,13 +39,13 @@ python3 sync-npm-deps.py [/path/to/target/repo]
 ### Usage
 
 **1. Define your dependencies**
-Open `sync-npm-deps.py` and edit the `DEPS` list near the top of the file with the target packages and their new versions:
+Open `sync-npm-deps.py` and edit the `DEPS` list near the top of the file. Entries may be explicit pins (`name@1.2.3`) or bare names, which auto-resolve to the npm `latest` dist-tag — the publisher's supported line, deliberately NOT the highest published version (a breaking major, e.g. a Vue 3 build of a Vue 2 component, is often published but kept off the tag):
 
 ```python
 # ─────────────────────────── EDIT ME ───────────────────────────
 DEPS = [
-    "@scope/package-name@1.2.3",
-    "another-package@4.5.6"
+    "@scope/package-name@1.2.3",   # explicit pin
+    "another-package"              # auto: latest dist-tag
 ]
 # ─────────────────────────────────────────────────────────────────
 
@@ -55,9 +55,16 @@ DEPS = [
 Execute the script using Python 3, optionally passing the path to your repository. If no path is provided, it defaults to your current working directory.
 
 ```bash
-python3 sync-npm-deps.py [/path/to/repo]
+python3 sync-npm-deps.py [/path/to/repo] [--add] [--allow-major]
 
 ```
+
+Flags:
+
+* `--add` — packages in `DEPS` that have no entry in the lock file are inserted into both `package.json` (alphabetically, formatting preserved) and `package-lock.json`, including any transitive runtime dependencies the lock is missing. Without the flag they are skipped.
+* `--allow-major` — by default a resolved version that crosses a MAJOR boundary vs the lock's current version is skipped with a warning (new majors may target a different framework line, e.g. Vue 3). Pass this flag to apply major jumps anyway.
+
+If a bumped package's new manifest declares dependency ranges the existing lock tree no longer satisfies, the missing entries are added automatically — nested under the parent when the top-level slot holds a conflicting version.
 
 **3. Verify the sync**
 Because this script does not recompute npm's peer-dependency markers or transitive deduplication, run a dry-run of npm's clean install to confirm everything is valid:
